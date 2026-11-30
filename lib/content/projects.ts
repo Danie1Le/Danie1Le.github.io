@@ -13,12 +13,12 @@ export const isVideo = (url: string) => url.endsWith(".mp4");
 
 export const projects: Project[] = [
   {
-    title: "Rocket Telemetry Monitor",
-    description: "Streaming pipeline that ingests 1,500 simulated rocket readings per second and autoscales its workers on Kubernetes.",
-    images: ["/Telemetry_Monitor.png"],
-    alt: "Chart of queue depth and worker replicas during a 10-minute load test",
-    tech: ["Java", "Spring Boot", "Python", "AWS", "Kubernetes", "Terraform"],
-    github: "https://github.com/Danie1Le/Telemetry-Monitor",
+    title: "FieldTrack",
+    description: "Real-time fleet monitoring that stores every MQTT reading exactly once and pushes geofence alerts to a live map.",
+    images: ["/FieldTrack.png"],
+    alt: "FieldTrack asset page with a truck's route, its engine temperature and fuel charts, and an overheat alert",
+    tech: ["C#", ".NET", "Angular", "PostgreSQL", "MQTT", "Terraform"],
+    github: "https://github.com/Danie1Le/FieldTrack",
   },
   {
     title: "Dropoff",
@@ -27,6 +27,22 @@ export const projects: Project[] = [
     alt: "Grafana dashboard of order throughput during a k6 load test",
     tech: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Redis", "Docker"],
     github: "https://github.com/Danie1Le/Dropoff",
+  },
+  {
+    title: "OpenScope",
+    description: "Software oscilloscope engine in C++20 that triggers, measures and streams live waveforms, all driven over SCPI.",
+    images: ["/OpenScope.png"],
+    alt: "OpenScope capture of a sine wave with an injected 2.6 V glitch caught by the trigger",
+    tech: ["C++", "Python", "React", "TypeScript"],
+    github: "https://github.com/Danie1Le/openscope",
+  },
+  {
+    title: "Rocket Telemetry Monitor",
+    description: "Streaming pipeline that ingests 1,500 simulated rocket readings per second and autoscales its workers on Kubernetes.",
+    images: ["/Telemetry_Monitor.png"],
+    alt: "Chart of queue depth and worker replicas during a 10-minute load test",
+    tech: ["Java", "Spring Boot", "Python", "AWS", "Kubernetes", "Terraform"],
+    github: "https://github.com/Danie1Le/Rocket-Telemetry-Monitor",
   },
   {
     title: "Dr. Mole",

@@ -46,6 +46,18 @@ export const jobs: Job[] = [
     poster: "/ML_EEG_Research.png",
   },
   {
+    title: "Data & Evaluation Engineer",
+    company: "Hyster-Yale Materials Handling",
+    period: "Sept 2026 - Present",
+    location: "Portland, OR",
+    description: "Pedestrian Exclusion Capstone",
+    details: [
+      "Helped detect floor-tape keep-out zones at 96.97% pixel IoU and verified the resulting Nav2 maps with a 283-test Python evaluation pipeline"
+    ],
+    skills: ["ROS 2", "Nav2", "Isaac Sim", "Python"],
+    current: true,
+  },
+  {
     title: "Computer Science Grader",
     company: "University of Portland",
     period: "Sept 2025 - Dec 2025",

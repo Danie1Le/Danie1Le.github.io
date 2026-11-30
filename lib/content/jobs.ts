@@ -46,13 +46,14 @@ export const jobs: Job[] = [
     poster: "/ML_EEG_Research.png",
   },
   {
-    title: "Data & Evaluation Engineer",
+    title: "Software Engineer (Capstone)",
     company: "Hyster-Yale Materials Handling",
     period: "Sept 2026 - Present",
     location: "Portland, OR",
-    description: "Pedestrian Exclusion Capstone",
+    description: "HYMH Pedestrian Exclusion",
     details: [
-      "Helped detect floor-tape keep-out zones at 96.97% pixel IoU and verified the resulting Nav2 maps with a 283-test Python evaluation pipeline"
+      "Co-developed floor-tape detection at 96.97% pixel IoU by turning tape into keep-out zones in ROS 2 and Isaac Sim",
+      "Verified masks and the Nav2 maps built from them by engineering an evaluation pipeline in Python with 283 tests"
     ],
     skills: ["ROS 2", "Nav2", "Isaac Sim", "Python"],
     current: true,

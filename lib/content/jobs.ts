@@ -57,6 +57,7 @@ export const jobs: Job[] = [
     ],
     skills: ["ROS 2", "Nav2", "Isaac Sim", "Python"],
     current: true,
+    poster: "/Hyster_Yale_Capstone.png",
   },
   {
     title: "Computer Science Grader",

@@ -32,7 +32,7 @@ export const projects: Project[] = [
     title: "OpenScope",
     description: "Software oscilloscope engine in C++20 that triggers, measures and streams live waveforms, all driven over SCPI.",
     images: ["/OpenScope.png"],
-    alt: "OpenScope capture of a sine wave with an injected 2.6 V glitch caught by the trigger",
+    alt: "OpenScope capture of a sine wave where the trigger catches an injected glitch",
     tech: ["C++", "Python", "React", "TypeScript"],
     github: "https://github.com/Danie1Le/openscope",
   },

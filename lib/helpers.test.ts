@@ -3,7 +3,8 @@ import { test } from "node:test";
 import { joinAnd } from "./text.ts";
 import { sharedTools } from "./tools.ts";
 import { highlights } from "./content/highlights.ts";
-import { isVideo, projects } from "./content/projects.ts";
+import { isPdf, isVideo, projects } from "./content/projects.ts";
+import { resume } from "./content/contact.ts";
 
 test("joinAnd reads like a sentence", () => {
   assert.equal(joinAnd(["a"]), "a");
@@ -41,11 +42,7 @@ test("content: films are videos on the project's own site, and demo labels sit o
   }
 });
 
-test("content: the resume viewer shows a vector SVG with a white page and no scripts", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const { resume } = await import("./content/contact.ts");
-  assert.ok(resume.image.endsWith(".svg"));
-  const svg = await readFile(new URL(`../public${resume.image}`, import.meta.url), "utf8");
-  assert.match(svg, /<rect width="612" height="792" fill="#fff"\/>/);
-  assert.doesNotMatch(svg, /<script|<foreignObject|<image|href="https?:/i);
+test("isPdf tells the resume PDF from images", () => {
+  assert.equal(isPdf(resume.pdf), true);
+  assert.equal(isPdf(resume.image), false);
 });

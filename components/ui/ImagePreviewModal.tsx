@@ -4,21 +4,26 @@ import { useEscapeKey } from "@/hooks/useEscapeKey";
 import { useMounted } from "@/hooks/useMounted";
 import { useReturnFocusToKeyboardUsers } from "@/hooks/useReturnFocusToKeyboardUsers";
 import { useScrollLock } from "@/hooks/useScrollLock";
+import { isPdf } from "@/lib/content";
 import { ICON } from "@/lib/styles";
 import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
+import PdfPage from "./PdfPage";
 
 type Download = { href: string; filename: string };
 
 interface ImagePreviewModalProps {
+  /** An image, or a PDF whose first page is drawn sharp at screen size. */
   src: string | null;
   onClose: () => void;
   download?: Download;
   alt?: string;
+  /** For a PDF: an image of its page, shown if PDF.js can't draw it. */
+  fallback?: string;
 }
 
-export default function ImagePreviewModal({ src, onClose, download, alt = "Preview" }: ImagePreviewModalProps) {
+export default function ImagePreviewModal({ src, onClose, download, alt = "Preview", fallback }: ImagePreviewModalProps) {
   const mounted = useMounted();
   const open = Boolean(src);
   const dialog = useRef<HTMLDivElement>(null);
@@ -44,7 +49,11 @@ export default function ImagePreviewModal({ src, onClose, download, alt = "Previ
       <div className="absolute inset-0 bg-black/70 backdrop-blur-md animate-in fade-in duration-200" onClick={onClose} aria-hidden="true" />
       <div className="relative flex flex-col items-center gap-3 animate-in fade-in zoom-in-95 duration-200 ease-out">
         <CloseButton onClose={onClose} />
-        <img src={src} alt={alt} className={`max-w-[95vw] object-contain shadow-2xl ${download ? "max-h-[85vh]" : "max-h-[90vh]"}`} />
+        {isPdf(src) ? (
+          <PdfPage url={src} label={alt} fallback={fallback ?? ""} />
+        ) : (
+          <img src={src} alt={alt} className={`max-w-[95vw] object-contain shadow-2xl ${download ? "max-h-[85vh]" : "max-h-[90vh]"}`} />
+        )}
         {download && <DownloadButton {...download} />}
       </div>
     </div>,

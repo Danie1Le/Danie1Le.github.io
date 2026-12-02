@@ -14,6 +14,7 @@ export interface Project {
 }
 
 export const isVideo = (url: string) => url.endsWith(".mp4");
+export const isPdf = (url: string) => url.endsWith(".pdf");
 
 export const projects: Project[] = [
   {

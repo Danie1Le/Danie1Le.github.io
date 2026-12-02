@@ -6,9 +6,10 @@ export const contact = {
 };
 
 export const resume = {
+  /** An image of the page, shown if PDF.js can't draw the PDF. */
   image: "/Daniel_Le_Resume.png",
-  /** The PNG's pixel size (a 300 dpi letter page). */
-  size: { width: 2550, height: 3300 },
   pdf: "/Daniel_Le_Resume.pdf",
   filename: "Daniel_Le_Resume.pdf",
+  /** The page's size in PDF points (US Letter), so the viewer can reserve its space before PDF.js loads. */
+  page: { width: 612, height: 792 },
 };

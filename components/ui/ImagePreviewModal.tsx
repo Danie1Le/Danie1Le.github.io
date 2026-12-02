@@ -21,9 +21,11 @@ interface ImagePreviewModalProps {
   alt?: string;
   /** For a PDF: an image of its page, shown if PDF.js can't draw it. */
   fallback?: string;
+  /** For a PDF: the page size in points, to reserve its space before it is drawn. */
+  page?: { width: number; height: number };
 }
 
-export default function ImagePreviewModal({ src, onClose, download, alt = "Preview", fallback }: ImagePreviewModalProps) {
+export default function ImagePreviewModal({ src, onClose, download, alt = "Preview", fallback, page }: ImagePreviewModalProps) {
   const mounted = useMounted();
   const open = Boolean(src);
   const dialog = useRef<HTMLDivElement>(null);
@@ -49,8 +51,8 @@ export default function ImagePreviewModal({ src, onClose, download, alt = "Previ
       <div className="absolute inset-0 bg-black/70 backdrop-blur-md animate-in fade-in duration-200" onClick={onClose} aria-hidden="true" />
       <div className="relative flex flex-col items-center gap-3 animate-in fade-in zoom-in-95 duration-200 ease-out">
         <CloseButton onClose={onClose} />
-        {isPdf(src) ? (
-          <PdfPage url={src} label={alt} fallback={fallback ?? ""} />
+        {isPdf(src) && page ? (
+          <PdfPage url={src} label={alt} fallback={fallback ?? ""} page={page} />
         ) : (
           <img src={src} alt={alt} className={`max-w-[95vw] object-contain shadow-2xl ${download ? "max-h-[85vh]" : "max-h-[90vh]"}`} />
         )}

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { joinAnd } from "./text.ts";
 import { sharedTools } from "./tools.ts";
@@ -45,4 +46,11 @@ test("content: films are videos on the project's own site, and demo labels sit o
 test("isPdf tells the resume PDF from images", () => {
   assert.equal(isPdf(resume.pdf), true);
   assert.equal(isPdf(resume.image), false);
+});
+
+test("the resume files exist, and the worker copy step points at a real worker", () => {
+  assert.ok(existsSync(`public${resume.pdf}`), resume.pdf);
+  assert.ok(existsSync(`public${resume.image}`), resume.image);
+  const worker = readFileSync("scripts/copy-pdf-worker.mjs", "utf8").match(/"(node_modules\/pdfjs-dist\/build\/[^"]+)"/)?.[1];
+  assert.ok(worker && existsSync(worker), `worker: ${worker}`);
 });

@@ -43,6 +43,7 @@ export default function Portfolio() {
         download={{ href: resume.pdf, filename: resume.filename }}
         alt="Daniel Le's resume"
         fallback={resume.image}
+        page={resume.page}
       />
     </div>
   )

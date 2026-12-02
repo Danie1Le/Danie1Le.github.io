@@ -10,4 +10,6 @@ export const resume = {
   image: "/Daniel_Le_Resume.png",
   pdf: "/Daniel_Le_Resume.pdf",
   filename: "Daniel_Le_Resume.pdf",
+  /** The page's size in PDF points (US Letter), so the viewer can reserve its space before PDF.js loads. */
+  page: { width: 612, height: 792 },
 };

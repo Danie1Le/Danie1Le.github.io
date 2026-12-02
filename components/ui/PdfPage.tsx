@@ -2,17 +2,41 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// The share of the window the page may fill: the same limits as the image preview's max-w-[95vw] max-h-[85vh].
+type PageSize = { width: number; height: number };
+
+// The share of the window the page may fill: 95% of the width and 85% of the height, the same limits as the image preview.
 const FIT = { width: 0.95, height: 0.85 };
-const PREVIEW = "max-w-[95vw] max-h-[85vh] shadow-2xl";
+// What sits under the page in the dialog: the Download button (btn-brand's 3rem min height) and the gap-3 above it.
+const BELOW_PAGE = 48 + 12;
+
+/**
+ * The largest whole-device-pixel bitmap of the page that fits the window, and the CSS size that shows it 1:1.
+ * Both the reserved space and the draw use it, so they always agree.
+ */
+function fitPage(page: PageSize) {
+  const dpr = devicePixelRatio || 1;
+  const maxHeight = Math.min(innerHeight * FIT.height, innerHeight - BELOW_PAGE);
+  const cssWidth = Math.min(innerWidth * FIT.width, (maxHeight * page.width) / page.height);
+  const bitmapWidth = Math.max(1, Math.floor(cssWidth * dpr));
+  const bitmapHeight = Math.max(1, Math.floor((bitmapWidth * page.height) / page.width));
+  return { bitmapWidth, bitmapHeight, width: bitmapWidth / dpr, height: bitmapHeight / dpr };
+}
 
 /**
  * Draws page 1 of a PDF at exactly its on-screen size and pixel density, so its text is as sharp as in a
- * PDF reader, with nothing around the page. Shows `fallback` (an image of the page) if PDF.js can't draw it.
+ * PDF reader, with nothing around the page. `page` is the PDF's page size: it reserves the space before
+ * PDF.js loads. Shows `fallback` (an image of the page) if PDF.js can't draw it.
  */
-export default function PdfPage({ url, label, fallback }: { url: string; label: string; fallback: string }) {
+export default function PdfPage({ url, label, fallback, page: pageSize }: { url: string; label: string; fallback: string; page: PageSize }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [failed, setFailed] = useState(false);
+  const [size, setSize] = useState(() => fitPage(pageSize));
+
+  useEffect(() => {
+    const resize = () => setSize(fitPage(pageSize)); // also fires when the browser zoom, and so the pixel density, changes
+    addEventListener("resize", resize);
+    return () => removeEventListener("resize", resize);
+  }, [pageSize]);
 
   useEffect(() => {
     let stopped = false;
@@ -32,22 +56,17 @@ export default function PdfPage({ url, label, fallback }: { url: string; label: 
       const draw = () => {
         const canvas = canvasRef.current;
         if (!canvas) return;
-        const base = page.getViewport({ scale: 1 });
-        const fit = Math.min((innerWidth * FIT.width) / base.width, (innerHeight * FIT.height) / base.height);
-        const width = Math.floor(base.width * fit);
-        const height = Math.floor(base.height * fit);
-        const dpr = devicePixelRatio || 1;
+        const { bitmapWidth, bitmapHeight } = fitPage(pageSize);
         task?.cancel();
-        canvas.width = Math.round(width * dpr);
-        canvas.height = Math.round(height * dpr);
-        canvas.style.width = `${width}px`;
-        canvas.style.height = `${height}px`;
-        task = page.render({ canvasContext: canvas.getContext("2d")!, viewport: page.getViewport({ scale: canvas.width / base.width }) });
+        canvas.width = bitmapWidth; // only the bitmap: its CSS size comes from `size`, which the same helper sets
+        canvas.height = bitmapHeight;
+        const scale = bitmapWidth / page.getViewport({ scale: 1 }).width;
+        task = page.render({ canvasContext: canvas.getContext("2d")!, viewport: page.getViewport({ scale }) });
         // A newer draw cancels this one; any other error means PDF.js can't draw the page.
         task.promise.catch((e: Error) => { if (e?.name !== "RenderingCancelledException") fail(); });
       };
       draw();
-      addEventListener("resize", draw); // also fires when the browser zoom, and so the pixel density, changes
+      addEventListener("resize", draw);
       cleanup = () => {
         removeEventListener("resize", draw);
         task?.cancel();
@@ -59,8 +78,9 @@ export default function PdfPage({ url, label, fallback }: { url: string; label: 
       stopped = true;
       cleanup();
     };
-  }, [url]);
+  }, [url, pageSize]);
 
-  if (failed) return <img src={fallback} alt={label} className={`${PREVIEW} object-contain`} />;
-  return <canvas ref={canvasRef} width={0} height={0} role="img" aria-label={label} className={`${PREVIEW} bg-white`} />;
+  const style = { width: size.width, height: size.height };
+  if (failed) return <img src={fallback} alt={label} style={style} className="shadow-2xl object-contain" />;
+  return <canvas ref={canvasRef} style={style} role="img" aria-label={label} className="shadow-2xl bg-white" />;
 }

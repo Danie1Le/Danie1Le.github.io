@@ -25,9 +25,18 @@ test("content: every project has a picture, every figure is a percentage", () =>
   for (const h of highlights) for (const m of h.metrics) assert.ok(m.value >= 0 && m.value <= 100, `${h.where}: ${m.label}`);
 });
 
-test("content: films are linked videos, never files in this repo, and demo notes sit on a demo", () => {
+// A GitHub Pages project site: the origin plus the repo's first path segment.
+const site = (url: string) => {
+  const u = new URL(url);
+  return `${u.origin}/${u.pathname.split("/")[1]}`;
+};
+
+test("content: films are videos on the project's own site, and demo labels sit on a demo", () => {
   for (const p of projects) {
-    if (p.film) assert.ok(p.film.startsWith("https://") && isVideo(p.film), p.title);
-    if (p.liveNote) assert.ok(p.live && !isVideo(p.live), p.title);
+    if (p.film) {
+      assert.ok(p.film.startsWith("https://") && isVideo(p.film), p.title);
+      assert.ok(p.live && site(p.film) === site(p.live), p.title);
+    }
+    if (p.liveLabel) assert.ok(p.live && !isVideo(p.live), p.title);
   }
 });

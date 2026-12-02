@@ -17,7 +17,7 @@ export default function ProjectLinks({ project }: { project: Project }) {
     <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 t-small">
       {project.live && (
         <OutLink href={project.live} className="text-[var(--brand)]">
-          {isVideo(project.live) ? "Watch video" : project.liveNote ? `Live demo (${project.liveNote})` : "Live demo"}
+          {isVideo(project.live) ? "Watch video" : project.liveLabel ?? "Live demo"}
         </OutLink>
       )}
       {project.film && (

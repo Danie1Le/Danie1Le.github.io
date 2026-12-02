@@ -7,8 +7,8 @@ export interface Project {
   tech: string[];
   github?: string;
   live?: string;
-  /** Shown after "Live demo" when the demo is not the real system, e.g. "simulated". */
-  liveNote?: string;
+  /** Link text for a demo that is not the real system, e.g. "Live demo (simulated)". */
+  liveLabel?: string;
   /** A film about the project, hosted on the project's own site and opened in a new tab. */
   film?: string;
 }
@@ -18,13 +18,13 @@ export const isVideo = (url: string) => url.endsWith(".mp4");
 export const projects: Project[] = [
   {
     title: "FieldTrack",
-    description: "Real-time fleet telemetry in .NET: 2,000 readings a second sustained, zero lost across 10 forced crashes, Alerts on screen in 97 ms, and an MCP agent that answers fleet questions from live data.",
+    description: "Real-time fleet telemetry in .NET: 2,000 readings a second sustained, nothing lost across 10 forced crashes in a separate 500-a-second run, alerts in the browser in 97 ms (p95), and an MCP agent that answers fleet questions from live data.",
     images: ["/FieldTrack.png"],
     alt: "FieldTrack asset page with a truck's route, its engine temperature and fuel charts, and an overheat alert",
     tech: ["C#", ".NET", "Angular", "PostgreSQL", "MQTT", "Terraform"],
     github: "https://github.com/Danie1Le/FieldTrack",
     live: "https://danie1le.github.io/FieldTrack/",
-    liveNote: "simulated",
+    liveLabel: "Live demo (simulated)",
     film: "https://danie1le.github.io/FieldTrack/media/fieldtrack-film.mp4",
   },
   {
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     tech: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Redis", "Docker"],
     github: "https://github.com/Danie1Le/Dropoff",
     live: "https://danie1le.github.io/Dropoff/",
-    liveNote: "simulated",
+    liveLabel: "Live demo (simulated)",
     film: "https://danie1le.github.io/Dropoff/media/dropoff-explained.mp4",
   },
   {
@@ -46,18 +46,18 @@ export const projects: Project[] = [
     tech: ["C++", "Python", "React", "TypeScript"],
     github: "https://github.com/Danie1Le/openscope",
     live: "https://danie1le.github.io/openscope/",
-    liveNote: "simulated",
+    liveLabel: "Live demo (simulated)",
     film: "https://danie1le.github.io/openscope/media/openscope-film.mp4",
   },
   {
     title: "Rocket Telemetry Monitor",
-    description: "A streaming pipeline that watches simulated launch-vehicle telemetry and raises alerts. Measured on AWS EKS at 2,000 readings/s, with no stored readings lost across 21 forced processor-pod deletions, and playable as a live demo in your browser.",
+    description: "A streaming pipeline that watches simulated launch-vehicle telemetry and raises alerts. Measured on AWS EKS: 2,000 readings/s sustained for 10 minutes, and no stored readings lost across 21 forced processor-pod deletions in a separate chaos run.",
     images: ["/Telemetry_Monitor.png"],
     alt: "Chart of queue depth and worker replicas during a 10-minute load test",
     tech: ["Java", "Spring Boot", "Python", "AWS", "Kubernetes", "Terraform"],
     github: "https://github.com/Danie1Le/Rocket-Telemetry-Monitor",
     live: "https://danie1le.github.io/Rocket-Telemetry-Monitor/",
-    liveNote: "replay",
+    liveLabel: "Live demo (replay)",
     film: "https://danie1le.github.io/Rocket-Telemetry-Monitor/media/telemetry-monitor-film.mp4",
   },
   {
@@ -72,7 +72,7 @@ export const projects: Project[] = [
   },
   {
     title: "Interview Quest",
-    description: "A free study app that turns system design interview prep into one quest a day: 27 video Steps, a built-in whiteboard for mock designs, and a NeetCode checklist that syncs across devices.",
+    description: "A free study app that turns system design interview prep into daily quests: 27 video Steps, a built-in whiteboard for mock designs, and a NeetCode checklist that syncs across devices when you sign in.",
     images: ["/Interview_Quest.png"],
     alt: "Interview Quest's Today page with a 3D study room, the XP bar and the day's three quests",
     tech: ["React", "TypeScript", "Three.js", "Vite", "Tailwind CSS", "Supabase"],

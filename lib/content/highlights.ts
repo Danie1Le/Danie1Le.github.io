@@ -10,32 +10,30 @@ export const highlights: Highlight[] = [
     where: "Framatome", art: "pages",
     metrics: [
       { value: 95, unit: "%", label: "accuracy flagging compliance errors in engineering documents, including scanned and rotated pages" },
-      { value: 86, unit: "%", label: "pytest coverage on check logic, measured against a 300-document regression suite" },
-      { value: 55, unit: "%", label: "less deployment setup time with automated Docker releases" },
-      { value: 60, unit: "%", label: "less time to find active checks in the review UI" },
+      { value: 86, unit: "%", label: "pytest coverage on check logic, tested on a 1K-document JSON suite" },
+      { value: 60, unit: "%", label: "less deployment setup time, 10 to 4 minutes, with automated Docker releases" },
+      { value: 75, unit: "%", label: "less time to find active compliance checks, 2 minutes to 30 seconds, in the review UI" },
     ],
   },
   {
     where: "EEG research", art: "signal",
     metrics: [
       { value: 85, unit: "%", label: "accuracy on unseen sessions telling whether a driver is focusing on sound or sight" },
-      { value: 64, unit: "%", label: "less steering jitter from a real-time averaging predictor" },
-      { value: 100, unit: "%", label: "pytest coverage on the real-time predictor" },
+      { value: 91, unit: "%", label: "faster per-frame predictions, 55 to 4.8 ms, by calling the Keras model directly" },
     ],
   },
   {
     where: "ResVR", art: "render",
     metrics: [
       { value: 62, unit: "%", label: "less time to render AI avatar videos" },
-      { value: 95, unit: "%", label: "video completion rate with rate-limit handling and retries" },
+      { value: 95, unit: "%", label: "video completion rate, up from about 85%, with rate-limit handling and retries" },
     ],
   },
   {
     where: "Cognitive ABM", art: "fitness",
     metrics: [
-      { value: 30, unit: "%", label: "higher agent fitness from evolved perceptron models" },
-      { value: 12, unit: "%", label: "more reward discovery from a redesigned fitness function" },
-      { value: 40, unit: "%", label: "less analysis time with a live Python dashboard" },
+      { value: 30, unit: "%", label: "higher agent fitness from extending a team genetic algorithm" },
+      { value: 12, unit: "%", label: "more reward discovery from the same work" },
     ],
   },
 ];

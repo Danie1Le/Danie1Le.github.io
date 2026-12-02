@@ -41,6 +41,9 @@ export default function Portfolio() {
         src={resumeOpen ? resume.image : null}
         onClose={() => setResumeOpen(false)}
         download={{ href: resume.pdf, filename: resume.filename }}
+        alt="Daniel Le's resume"
+        fit="width"
+        size={resume.size}
       />
     </div>
   )

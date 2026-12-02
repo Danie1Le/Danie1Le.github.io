@@ -30,21 +30,6 @@ export const jobs: Job[] = [
     poster: "/Intern_Project.png",
   },
   {
-    title: "Undergraduate Machine Learning Researcher",
-    company: "University of Portland",
-    period: "Sept 2026 - Present",
-    location: "Portland, OR",
-    description: "EEG Brain-Computer Interface",
-    details: [
-      "Achieved 85% accuracy on unseen sessions detecting whether a driver is focusing on sound or sight to steer the team's brain-controlled RC car by preprocessing 8-channel OpenBCI EEG and training a TensorFlow/Keras CNN",
-      "Found data leakage behind a reported 98.5% accuracy by re-evaluating it with leave-one-session-out cross-validation",
-      "Sped up per-frame predictions from 55 to 4.8ms by calling the Keras model directly in Python"
-    ],
-    skills: ["Python", "TensorFlow", "Keras", "Deep Learning", "EEG"],
-    current: true,
-    poster: "/ML_EEG_Research.png",
-  },
-  {
     title: "Software Engineer (Capstone)",
     company: "Hyster-Yale Materials Handling",
     period: "Sept 2026 - Present",
@@ -58,6 +43,21 @@ export const jobs: Job[] = [
     skills: ["ROS 2", "Nav2", "Isaac Sim", "Python"],
     current: true,
     poster: "/Hyster_Yale_Capstone.png",
+  },
+  {
+    title: "Undergraduate Machine Learning Researcher",
+    company: "University of Portland",
+    period: "Sept 2026 - Present",
+    location: "Portland, OR",
+    description: "EEG Brain-Computer Interface",
+    details: [
+      "Achieved 85% accuracy on unseen sessions detecting whether a driver is focusing on sound or sight to steer the team’s brain-controlled RC car by preprocessing 8-channel OpenBCI EEG and training a TensorFlow/Keras CNN",
+      "Found data leakage behind a reported 98.5% accuracy by re-evaluating it with leave-one-session-out cross-validation",
+      "Sped up per-frame predictions from 55 to 4.8ms by calling the Keras model directly in Python"
+    ],
+    skills: ["Python", "TensorFlow", "Keras", "Deep Learning", "EEG"],
+    current: true,
+    poster: "/ML_EEG_Research.png",
   },
   {
     title: "Computer Science Grader",

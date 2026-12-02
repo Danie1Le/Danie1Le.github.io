@@ -6,7 +6,8 @@ export const contact = {
 };
 
 export const resume = {
-  image: "/Daniel_Le_Resume.png",
+  /** Vector render of the PDF (pdftocairo -svg, plus a white page), so the viewer's text stays sharp at any size. */
+  image: "/Daniel_Le_Resume.svg",
   pdf: "/Daniel_Le_Resume.pdf",
   filename: "Daniel_Le_Resume.pdf",
 };

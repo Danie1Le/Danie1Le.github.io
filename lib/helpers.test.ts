@@ -40,3 +40,12 @@ test("content: films are videos on the project's own site, and demo labels sit o
     if (p.liveLabel) assert.ok(p.live && !isVideo(p.live), p.title);
   }
 });
+
+test("content: the resume viewer shows a vector SVG with a white page and no scripts", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { resume } = await import("./content/contact.ts");
+  assert.ok(resume.image.endsWith(".svg"));
+  const svg = await readFile(new URL(`../public${resume.image}`, import.meta.url), "utf8");
+  assert.match(svg, /<rect width="612" height="792" fill="#fff"\/>/);
+  assert.doesNotMatch(svg, /<script|<foreignObject|<image|href="https?:/i);
+});

@@ -14,10 +14,15 @@ function OutLink({ href, className = "", children }: { href: string; className?:
 
 export default function ProjectLinks({ project }: { project: Project }) {
   return (
-    <div className="mt-3 flex gap-6 t-small">
+    <div className="mt-3 flex flex-wrap gap-x-6 gap-y-2 t-small">
       {project.live && (
         <OutLink href={project.live} className="text-[var(--brand)]">
-          {isVideo(project.live) ? "Watch video" : "Live demo"}
+          {isVideo(project.live) ? "Watch video" : project.liveLabel ?? "Live demo"}
+        </OutLink>
+      )}
+      {project.film && (
+        <OutLink href={project.film} className="text-[var(--brand)]">
+          Watch the film
         </OutLink>
       )}
       {project.github && <OutLink href={project.github}>Code</OutLink>}

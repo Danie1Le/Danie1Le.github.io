@@ -7,6 +7,10 @@ export interface Project {
   tech: string[];
   github?: string;
   live?: string;
+  /** Link text for a demo that is not the real system, e.g. "Live demo (simulated)". */
+  liveLabel?: string;
+  /** A film about the project, hosted on the project's own site and opened in a new tab. */
+  film?: string;
 }
 
 export const isVideo = (url: string) => url.endsWith(".mp4");
@@ -14,35 +18,67 @@ export const isVideo = (url: string) => url.endsWith(".mp4");
 export const projects: Project[] = [
   {
     title: "FieldTrack",
-    description: "Real-time fleet monitoring that stores every MQTT reading exactly once and pushes geofence alerts to a live map.",
+    description: "Real-time fleet telemetry in .NET: 2,000 readings a second sustained, nothing lost across 10 forced crashes in a separate 500-a-second run, alerts in the browser in 97 ms (p95), and an MCP agent that answers fleet questions from live data.",
     images: ["/FieldTrack.png"],
     alt: "FieldTrack asset page with a truck's route, its engine temperature and fuel charts, and an overheat alert",
     tech: ["C#", ".NET", "Angular", "PostgreSQL", "MQTT", "Terraform"],
     github: "https://github.com/Danie1Le/FieldTrack",
+    live: "https://danie1le.github.io/FieldTrack/",
+    liveLabel: "Live demo (simulated)",
+    film: "https://danie1le.github.io/FieldTrack/media/fieldtrack-film.mp4",
   },
   {
     title: "Dropoff",
-    description: "Food-delivery backend of three Spring Boot services that trade Kafka events, handling up to 50 orders per second.",
+    description: "A delivery marketplace with three Spring Boot services over Kafka: order from an Austin merchant and watch the courier deliver it live on a map.",
     images: ["/Dropoff.png"],
     alt: "Grafana dashboard of order throughput during a k6 load test",
     tech: ["Java", "Spring Boot", "Kafka", "PostgreSQL", "Redis", "Docker"],
     github: "https://github.com/Danie1Le/Dropoff",
+    live: "https://danie1le.github.io/Dropoff/",
+    liveLabel: "Live demo (simulated)",
+    film: "https://danie1le.github.io/Dropoff/media/dropoff-explained.mp4",
   },
   {
     title: "OpenScope",
-    description: "Software oscilloscope engine in C++20 that triggers, measures and streams live waveforms, all driven over SCPI.",
+    description: "A C++20 oscilloscope engine scripted over SCPI, with a live React display: 60 fps across 4 channels at 1 MS/s and 1-hour soaks with nothing dropped.",
     images: ["/OpenScope.png"],
     alt: "OpenScope capture of a sine wave where the trigger catches an injected glitch",
     tech: ["C++", "Python", "React", "TypeScript"],
     github: "https://github.com/Danie1Le/openscope",
+    live: "https://danie1le.github.io/openscope/",
+    liveLabel: "Live demo (simulated)",
+    film: "https://danie1le.github.io/openscope/media/openscope-film.mp4",
   },
   {
     title: "Rocket Telemetry Monitor",
-    description: "Streaming pipeline that ingests 1,500 simulated rocket readings per second and autoscales its workers on Kubernetes.",
+    description: "A streaming pipeline that watches simulated launch-vehicle telemetry and raises alerts. Measured on AWS EKS: 2,000 readings/s sustained for 10 minutes, and no stored readings lost across 21 forced processor-pod deletions in a separate chaos run.",
     images: ["/Telemetry_Monitor.png"],
     alt: "Chart of queue depth and worker replicas during a 10-minute load test",
     tech: ["Java", "Spring Boot", "Python", "AWS", "Kubernetes", "Terraform"],
     github: "https://github.com/Danie1Le/Rocket-Telemetry-Monitor",
+    live: "https://danie1le.github.io/Rocket-Telemetry-Monitor/",
+    liveLabel: "Live demo (replay)",
+    film: "https://danie1le.github.io/Rocket-Telemetry-Monitor/media/telemetry-monitor-film.mp4",
+  },
+  {
+    title: "Halfcourt NBA Predictor",
+    description: "Halfcourt publishes a win probability for every NBA game and commits each Pick to git before tip-off, so its live record against a home-team baseline can't be edited after the fact.",
+    images: ["/Halfcourt.png"],
+    alt: "Halfcourt's Tonight page with the day's Picks and a half-court split 40% to 60% between the Pacers and Cavaliers",
+    tech: ["Python", "scikit-learn", "XGBoost", "FastAPI", "React", "GitHub Actions"],
+    github: "https://github.com/Danie1Le/NBA-Predict",
+    live: "https://danie1le.github.io/NBA-Predict/",
+    film: "https://danie1le.github.io/NBA-Predict/media/halfcourt.mp4",
+  },
+  {
+    title: "Interview Quest",
+    description: "A free study app that turns system design interview prep into daily quests: 27 video Steps, a built-in whiteboard for mock designs, and a NeetCode checklist that syncs across devices when you sign in.",
+    images: ["/Interview_Quest.png"],
+    alt: "Interview Quest's Today page with a 3D study room, the XP bar and the day's three quests",
+    tech: ["React", "TypeScript", "Three.js", "Vite", "Tailwind CSS", "Supabase"],
+    github: "https://github.com/Danie1Le/interview-quest",
+    live: "https://danie1le.github.io/interview-quest/",
+    film: "https://danie1le.github.io/interview-quest/media/interview-quest-film.mp4",
   },
   {
     title: "Dr. Mole",
@@ -66,14 +102,6 @@ export const projects: Project[] = [
     images: ["/DinnaSwipe.png"],
     tech: ["React Native", "TypeScript", "PostgreSQL", "Overpass API"],
     github: "https://github.com/Matttran7/Food-Finder",
-  },
-  {
-    title: "NBA Game Predictor",
-    description: "Machine-learning application that analyzes more than 1,000 NBA games to predict game outcomes.",
-    images: ["/NBA_predict.png"],
-    tech: ["Python", "XGBoost", "PyTorch", "TensorFlow", "React", "Docker"],
-    github: "https://github.com/Danie1Le/NBA-Predict",
-    live: "https://nba-predict.vercel.app/",
   },
   {
     title: "AI ChatBot",

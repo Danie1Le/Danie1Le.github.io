@@ -7,6 +7,8 @@ export const contact = {
 
 export const resume = {
   image: "/Daniel_Le_Resume.png",
+  /** The PNG's pixel size (a 300 dpi letter page). */
+  size: { width: 2550, height: 3300 },
   pdf: "/Daniel_Le_Resume.pdf",
   filename: "Daniel_Le_Resume.pdf",
 };

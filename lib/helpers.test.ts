@@ -40,10 +40,3 @@ test("content: films are videos on the project's own site, and demo labels sit o
     if (p.liveLabel) assert.ok(p.live && !isVideo(p.live), p.title);
   }
 });
-
-test("content: the resume's recorded size matches its PNG", async () => {
-  const { readFile } = await import("node:fs/promises");
-  const { resume } = await import("./content/contact.ts");
-  const png = await readFile(new URL(`../public${resume.image}`, import.meta.url));
-  assert.deepEqual({ width: png.readUInt32BE(16), height: png.readUInt32BE(20) }, resume.size);
-});

@@ -76,7 +76,7 @@ export const jobs: Job[] = [
     title: "Software Engineer Intern",
     company: "ResVR",
     period: "May 2025 - Aug 2025",
-    location: "Canada (Remote)",
+    location: "Remote",
     description: "Conversational AI & Avatar Systems",
     details: [
       "Cut AI avatar render time 62% by shortening Gemma 3 scripts and video resolution in a FastAPI video pipeline",

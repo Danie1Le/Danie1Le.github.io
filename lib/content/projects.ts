@@ -82,6 +82,15 @@ export const projects: Project[] = [
     film: "https://danie1le.github.io/interview-quest/media/interview-quest-film.mp4",
   },
   {
+    title: "Terminal-Sessions",
+    description: "A Windows and macOS desktop app that shows, as dots at the screen edge, whether each Claude Code and Codex session is working, done or needs approval, and lets you read, approve and reply to them without switching apps.",
+    images: ["/Terminal_Sessions.png"],
+    alt: "Terminal-Sessions' Peek panel in its three Themes, Ink Ledger, Framed Sheet and Terminal Dark, listing Code sessions grouped by Needs you, Working and Last 48 hours",
+    tech: ["Electron", "TypeScript", "Node.js", "Claude Code"],
+    github: "https://github.com/Danie1Le/Terminal-Sessions",
+    live: "https://github.com/Danie1Le/Terminal-Sessions/blob/main/docs/media/brag.mp4",
+  },
+  {
     title: "Dr. Mole",
     description: "AI-powered mobile app for detecting skin cancer over time. Placed 3rd in Health & Wellness track and 6th overall at HackUP.",
     images: ["/Dr_Mole.png"],

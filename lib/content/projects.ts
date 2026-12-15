@@ -9,7 +9,7 @@ export interface Project {
   live?: string;
   /** Link text for a demo that is not the real system, e.g. "Live demo (simulated)". */
   liveLabel?: string;
-  /** A film about the project, hosted on the project's own site and opened in a new tab. */
+  /** A film about the project, opened in a new tab: on the project's own site, or in public/media/ when it has none. */
   film?: string;
 }
 
@@ -80,6 +80,15 @@ export const projects: Project[] = [
     github: "https://github.com/Danie1Le/interview-quest",
     live: "https://danie1le.github.io/interview-quest/",
     film: "https://danie1le.github.io/interview-quest/media/interview-quest-film.mp4",
+  },
+  {
+    title: "Terminal-Sessions",
+    description: "A Windows and macOS desktop app that shows, as dots at the screen edge, whether each Claude Code and Codex session is working, done or needs approval, with a panel that lists them all and lets you read any session and approve or reply to Claude Code ones.",
+    images: ["/Terminal_Sessions.png"],
+    alt: "Frame from the Terminal-Sessions film: \"Hover the edge. Every session, in one panel.\" beside the Sessions panel listing Claude Code and Codex sessions that need approval, are done or are working",
+    tech: ["Electron", "TypeScript", "Claude Code"],
+    github: "https://github.com/Danie1Le/Terminal-Sessions",
+    film: "/media/terminal-sessions.mp4",
   },
   {
     title: "Dr. Mole",

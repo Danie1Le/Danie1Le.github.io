@@ -33,11 +33,12 @@ const site = (url: string) => {
   return `${u.origin}/${u.pathname.split("/")[1]}`;
 };
 
-test("content: films are videos on the project's own site, and demo labels sit on a demo", () => {
+test("content: films are videos on the project's own site, or in public/media/ when it has none, and demo labels sit on a demo", () => {
   for (const p of projects) {
     if (p.film) {
-      assert.ok(p.film.startsWith("https://") && isVideo(p.film), p.title);
-      assert.ok(p.live && site(p.film) === site(p.live), p.title);
+      assert.ok(isVideo(p.film), p.title);
+      if (p.live) assert.ok(site(p.film) === site(p.live), p.title);
+      else assert.ok(p.film.startsWith("/media/") && existsSync(`public${p.film}`), p.title);
     }
     if (p.liveLabel) assert.ok(p.live && !isVideo(p.live), p.title);
   }

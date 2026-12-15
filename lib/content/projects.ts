@@ -83,10 +83,10 @@ export const projects: Project[] = [
   },
   {
     title: "Terminal-Sessions",
-    description: "A Windows and macOS desktop app that shows, as dots at the screen edge, whether each Claude Code and Codex session is working, done or needs approval, and lets you read, approve and reply to them without switching apps.",
+    description: "A Windows and macOS desktop app that shows, as dots at the screen edge, whether each Claude Code and Codex session is working, done or needs approval, with a panel that lists them all and lets you read any session and approve or reply to Claude Code ones.",
     images: ["/Terminal_Sessions.png"],
     alt: "Frame from the Terminal-Sessions film: \"Hover the edge. Every session, in one panel.\" beside the Peek listing Code sessions that need approval, are done or are working",
-    tech: ["Electron", "TypeScript", "Node.js", "Claude Code"],
+    tech: ["Electron", "TypeScript", "Claude Code"],
     github: "https://github.com/Danie1Le/Terminal-Sessions",
     film: "/media/terminal-sessions.mp4",
   },
